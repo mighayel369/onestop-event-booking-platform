@@ -1,19 +1,20 @@
 import app from './app.js';
 import { connectDB } from './infrastructure/database/mongo.connection.js';
-import "dotenv/config";
+import { env } from './config/env.js';
 const PORT = process.env.PORT || 5000;
-const startServer = async () => {
-
+const startServer = async (): Promise<void> => {
     try {
-        await connectDB();
-        app.listen(PORT, () => {
-            console.log('databse connected')
-        })
+        await connectDB()
 
+        console.log("MongoDB connected successfully");
+
+        app.listen(env.PORT, () => {
+            console.log(`Server running on port ${env.PORT}`);
+        });
+    } catch (error) {
+        console.error("Failed to start server:", error);
+        process.exit(1);
     }
-    catch (error) {
-        console.log(error)
-    }
-}
+};
 
 startServer()
